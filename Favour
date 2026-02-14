@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Favour ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+    background: black;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+/* Intro Screen */
+#intro {
+    position: absolute;
+    font-size: 40px;
+    opacity: 0;
+    animation: fadeIn 3s forwards;
+}
+
+/* Main Content */
+.container {
+    display: none;
+    background: linear-gradient(135deg, #ff4e8d, #ff9ec6);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 40px rgba(255,255,255,0.3);
+    max-width: 450px;
+}
+
+h1 {
+    font-size: 26px;
+}
+
+button {
+    padding: 12px 30px;
+    font-size: 16px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s ease;
+}
+
+.yes {
+    background: white;
+    color: #ff4e8d;
+    font-weight: bold;
+}
+
+.no {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+}
+
+.yes:hover {
+    transform: scale(1.1);
+}
+
+.message {
+    display: none;
+    margin-top: 20px;
+    font-size: 18px;
+    line-height: 1.6;
+    animation: fadeIn 2s forwards;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    color: white;
+    font-size: 20px;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    from {transform: translateY(100vh) scale(1);}
+    to {transform: translateY(-10vh) scale(1.5);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">Favour ❤️</div>
+
+<div class="container" id="mainContent">
+    <h1>Will you be my Valentine? 💖</h1>
+
+    <div id="buttons">
+        <button class="yes" onclick="celebrate()">Yes 💕</button>
+        <button class="no" onclick="moveButton(this)">No 🙈</button>
+    </div>
+
+    <div class="message" id="loveMessage">
+        My beautiful Favour ❤️<br><br>
+        From the moment you came into my life, everything became softer, brighter, and sweeter.  
+        You are my peace in chaos, my happiness in silence, and the best part of every day.  
+        <br><br>
+        Loving you feels natural. Choosing you feels right. And having you feels like a gift I never want to lose.  
+        <br><br>
+        I promise to cherish you, protect your heart, and love you endlessly. 💖✨
+    </div>
+</div>
+
+<!-- Fireworks Library -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+
+/* Intro Transition */
+setTimeout(() => {
+    document.getElementById("intro").style.display = "none";
+    document.body.style.background = "linear-gradient(135deg, #ff4e8d, #ff9ec6)";
+    document.getElementById("mainContent").style.display = "block";
+}, 3000);
+
+/* Move No Button */
+function moveButton(button) {
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 200 - 100;
+    button.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+/* Celebration */
+function celebrate() {
+    document.getElementById("buttons").style.display = "none";
+    document.getElementById("loveMessage").style.display = "block";
+
+    // Fireworks
+    confetti({
+        particleCount: 300,
+        spread: 150,
+        origin: { y: 0.6 }
+    });
+
+    // Optional: you can remove this entirely if you don’t want any "Now Playing" text
+    const nowPlaying = document.createElement("div");
+    nowPlaying.innerHTML = "<br>❤️";
+    nowPlaying.style.marginTop = "15px";
+    nowPlaying.style.fontSize = "16px";
+    document.getElementById("loveMessage").appendChild(nowPlaying);
+}
+
+/* Floating Hearts */
+setInterval(() => {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerText = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}, 500);
+
+</script>
+
+</body>
+</html>
